@@ -323,5 +323,22 @@ document.addEventListener("keydown",e=>{
 <!-- Vercel Web Analytics (cookieless) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Visit alert: pings /api/visit (push notification). Open the site once with ?me=1 on your own devices to stop alerts from them; ?me=0 undoes it. -->
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  try{
+    if(q.get("me")==="1")localStorage.setItem("aj_me","1");
+    if(q.get("me")==="0")localStorage.removeItem("aj_me");
+    if(localStorage.getItem("aj_me")==="1")return;
+  }catch(e){}
+  if(navigator.webdriver||location.hostname==="localhost"||location.protocol==="file:")return;
+  var body=JSON.stringify({ref:(q.get("ref")||"").slice(0,60),referrer:document.referrer.slice(0,300)});
+  try{
+    if(navigator.sendBeacon&&navigator.sendBeacon("/api/visit",new Blob([body],{type:"application/json"})))return;
+  }catch(e){}
+  fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){});
+})();
+</script>
 </body>
 </html>

@@ -8,6 +8,11 @@ A **static, single-file site**: everything lives in `index.html` (inline CSS + v
 - Copy style: no em dashes (use commas/periods/middots); date ranges use en dashes. `Campminder` is capital-C, lowercase-m.
 - Keep external links `target="_blank" rel="noopener"`.
 
+## Visit alerts
+- A small script at the bottom of `index.html` pings `api/visit.js` (a Vercel function) on each page view, which sends a push notification through ntfy.sh.
+- The ntfy topic is the `NTFY_TOPIC` env var in Vercel. The repo is public, so never commit the topic.
+- `?me=1` marks a browser as the owner's (no alerts); `?me=0` undoes it. `?ref=<company>` tags the alert title.
+
 ## Deploy
 - Hosted on Vercel (Hobby). Pushing to `main` auto-deploys. The site is served from the **repo root** via `vercel.json` (`{"outputDirectory": "."}`) — do not remove that, or `public/` gets served as root and `index.html` 404s.
 - `.vercelignore` keeps `docs/`, fonts, and unused images out of the deploy.
